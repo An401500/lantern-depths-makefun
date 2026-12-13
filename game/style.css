@@ -1,0 +1,28 @@
+/* Lantern Depths page frame: the game itself is one canvas, drawn in render.js. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: radial-gradient(1200px 700px at 50% 38%, #1c2440 0%, #0a0e1e 55%, #05070f 100%);
+  color: #f3e5c3;
+  font-family: Georgia, "Times New Roman", serif;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 18px;
+}
+#stage { position: relative; }
+canvas#game {
+  display: block;
+  width: min(960px, 96vw);
+  height: auto;
+  aspect-ratio: 960 / 600;
+  border: 3px solid #8a6a35;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .65), 0 0 0 6px #141a30, 0 0 44px rgba(255, 176, 66, .14);
+  background: #0b1020;
+  cursor: crosshair;
+}
+#fallback { display: none; text-align: center; }
+/* Screenshot mode (?shot=...): the canvas fills the frame edge to edge. */
+body.shot { padding: 0; background: #0b1020; }
+body.shot canvas#game { width: 960px; border: 0; border-radius: 0; box-shadow: none; }
